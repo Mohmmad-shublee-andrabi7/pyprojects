@@ -1,0 +1,56 @@
+Project Documentation
+1. Introduction
+
+Smart File Organizer is a Python-based automation project designed to organize files automatically according to their file extensions. It eliminates the need for manually sorting files into different folders and provides a cleaner, more structured file system.
+
+2. Objective
+
+The main objective is to simplify file management by automatically identifying file types and moving them into their respective folders.
+
+3. Technologies Used
+- Python
+- pathlib
+- shutil
+- datetime
+4. Working Principle
+
+The program scans a selected directory, examines the extensions of individual files and identifies their categories. It then creates corresponding folders and moves files into them.
+
+5. File Categories
+- Images
+- Documents
+- Videos
+- Audio
+- Archives
+- Code Files
+- Applications
+- Others
+6. Key Features
+- Automatic file classification.
+- Folder creation based on file types.
+- Automatic file movement.
+- Duplicate filename protection.
+- Basic error handling.
+- Activity logging.
+- Command-line interface.
+7. Implementation
+
+The project uses Python's pathlib module to handle file paths and directories, shutil to move files and datetime to record timestamps.
+
+When the program runs, it scans the selected directory, identifies each file's extension, assigns it to the appropriate category and moves it into the corresponding folder.
+
+If a file with the same name already exists, the program uses an alternative filename to prevent accidental overwriting.
+
+8. Applications
+- Organizing desktop files.
+- Managing downloaded files.
+- Sorting academic documents.
+- Managing programming resources.
+- Maintaining structured directories.
+9. Future Scope
+- Graphical user interface (GUI).
+- Automatic folder monitoring.
+- Custom file categories.
+- Preview before organizing.
+- Undo functionality.
+- Detailed organization reports.
