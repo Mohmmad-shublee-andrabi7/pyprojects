@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart File Organizer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0b0d12;
+    color: #e8eaf0;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: #11141c;
+    padding: 30px 20px;
+    border-right: 1px solid #252936;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 45px;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: #8b7cff;
+}
+
+.menu-title {
+    color: #737b8e;
+    font-size: 11px;
+    margin: 25px 10px 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.nav-item {
+    padding: 13px;
+    border-radius: 9px;
+    color: #a0a6b6;
+    margin-bottom: 7px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #242337;
+    color: #a99aff;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    flex: 1;
+    padding: 35px 45px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+    gap: 20px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: #858b9b;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.profile {
+    background: #222635;
+    padding: 11px 16px;
+    border-radius: 9px;
+    color: #c8c2ff;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #141822;
+    border: 1px solid #272c3a;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.card small {
+    color: #8b91a2;
+}
+
+.card h2 {
+    font-size: 29px;
+    margin-top: 13px;
+}
+
+.card .icon {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+/* UPLOAD AREA */
+
+.upload-box {
+    background: #151725;
+    border: 1px dashed #6d60b5;
+    border-radius: 15px;
+    padding: 45px;
+    text-align: center;
+    margin-bottom: 35px;
+    transition: 0.2s;
+}
+
+.upload-box.dragover {
+    background: #24213c;
+    border-color: #b4a5ff;
+}
+
+.upload-box .upload-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.upload-box h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    color: #9298a8;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    background: #7968e9;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #9484ff;
+    transform: translateY(-2px);
+}
+
+.secondary {
+    background: #25283a;
+    margin-left: 8px;
+}
+
+.secondary:hover {
+    background: #353951;
+}
+
+/* CATEGORIES */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 19px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 38px;
+}
+
+.category {
+    background: #141822;
+    border: 1px solid #272c3a;
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.category:hover {
+    border-color: #8879e8;
+    transform: translateY(-3px);
+}
+
+.category .emoji {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.category h3 {
+    font-size: 15px;
+}
+
+.category p {
+    color: #888fa0;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* FILE TABLE */
+
+.search {
+    background: #171b27;
+    border: 1px solid #2a3040;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 13px;
+    outline: none;
+    width: 210px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #141822;
+    border: 1px solid #272c3a;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 17px;
+    text-align: left;
+    border-bottom: 1px solid #252a36;
+    font-size: 13px;
+}
+
+th {
+    color: #858c9c;
+    font-weight: 500;
+}
+
+td {
+    color: #c9ceda;
+}
+
+.file-icon {
+    margin-right: 10px;
+}
+
+.status {
+    background: #19372c;
+    color: #65d9a1;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+#message {
+    color: #a99aff;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+@media(max-width: 950px) {
+    .stats, .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main {
+        padding: 25px 20px;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        display: none;
+    }
+
+    .stats, .categories {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .upload-box {
+        padding: 30px 15px;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">SMART<span>.</span> ORGANIZER</div>
+
+    <div class="menu-title">Workspace</div>
+
+    <div class="nav-item active">◈ Dashboard</div>
+    <div class="nav-item" onclick="showAllFiles()">▤ All Files</div>
+    <div class="nav-item" onclick="filterCategory('Images')">▧ Images</div>
+    <div class="nav-item" onclick="filterCategory('Documents')">▤ Documents</div>
+    <div class="nav-item" onclick="filterCategory('Videos')">▷ Videos</div>
+    <div class="nav-item" onclick="filterCategory('Audio')">♫ Audio</div>
+
+    <div class="menu-title">System</div>
+
+    <div class="nav-item" onclick="organizeFiles()">⚙ Organize Files</div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div>
+            <h1>File Dashboard</h1>
+            <p>Manage your digital workspace intelligently.</p>
+        </div>
+
+        <div class="profile">◉ Administrator</div>
+
+    </header>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="card">
+            <div class="icon">📁</div>
+            <small>Total Files</small>
+            <h2 id="totalFiles">0</h2>
+        </div>
+
+        <div class="card">
+            <div class="icon">🖼️</div>
+            <small>Images</small>
+            <h2 id="imageCount">0</h2>
+        </div>
+
+        <div class="card">
+            <div class="icon">📄</div>
+            <small>Documents</small>
+            <h2 id="documentCount">0</h2>
+        </div>
+
+        <div class="card">
+            <div class="icon">📦</div>
+            <small>Other Files</small>
+            <h2 id="otherCount">0</h2>
+        </div>
+
+    </section>
+
+    <!-- UPLOAD -->
+
+    <section class="upload-box" id="dropZone">
+
+        <div class="upload-icon">☁️</div>
+
+        <h2>Drop your files here</h2>
+
+        <p>Select files to preview their categories and organize them.</p>
+
+        <input type="file" id="fileInput" multiple hidden>
+
+        <button onclick="document.getElementById('fileInput').click()">
+            Browse Files
+        </button>
+
+        <button class="secondary" onclick="organizeFiles()">
+            Organize Files
+        </button>
+
+        <div id="message"></div>
+
+    </section>
+
+    <!-- CATEGORIES -->
+
+    <div class="section-header">
+        <h2>File Categories</h2>
+    </div>
+
+    <section class="categories">
+
+        <div class="category" onclick="filterCategory('Images')">
+            <div class="emoji">🖼️</div>
+            <h3>Images</h3>
+            <p>JPG, PNG, GIF, SVG</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Documents')">
+            <div class="emoji">📄</div>
+            <h3>Documents</h3>
+            <p>PDF, DOCX, TXT</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Videos')">
+            <div class="emoji">🎬</div>
+            <h3>Videos</h3>
+            <p>MP4, MKV, MOV</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Audio')">
+            <div class="emoji">🎵</div>
+            <h3>Audio</h3>
+            <p>MP3, WAV, FLAC</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Archives')">
+            <div class="emoji">📦</div>
+            <h3>Archives</h3>
+            <p>ZIP, RAR, 7Z</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Code')">
+            <div class="emoji">💻</div>
+            <h3>Code</h3>
+            <p>PY, C, CPP, HTML</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Applications')">
+            <div class="emoji">⚙️</div>
+            <h3>Applications</h3>
+            <p>APP, EXE, DMG</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Others')">
+            <div class="emoji">📂</div>
+            <h3>Others</h3>
+            <p>Uncategorized files</p>
+        </div>
+
+    </section>
+
+    <!-- FILES -->
+
+    <div class="section-header">
+
+        <h2 id="tableTitle">Recent Files</h2>
+
+        <input
+            class="search"
+            type="text"
+            id="searchInput"
+            placeholder="Search files..."
+        >
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Category</th>
+                    <th>Size</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="fileTable">
+
+                <tr>
+                    <td colspan="4" style="text-align:center">
+                        No files selected yet.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+</div>
+
+<script>
+
+const files = [];
+
+const extensions = {
+    Images: ["jpg","jpeg","png","gif","svg","webp"],
+    Documents: ["pdf","doc","docx","txt","ppt","pptx","xls","xlsx"],
+    Videos: ["mp4","mkv","mov","avi"],
+    Audio: ["mp3","wav","flac","aac"],
+    Archives: ["zip","rar","7z","tar","gz"],
+    Code: ["py","c","cpp","html","css","js","java","php"],
+    Applications: ["exe","dmg","app","apk","msi"]
+};
+
+function getCategory(name) {
+
+    const extension = name.split(".").pop().toLowerCase();
+
+    for (const category in extensions) {
+        if (extensions[category].includes(extension)) {
+            return category;
+        }
+    }
+
+    return "Others";
+}
+
+function formatSize(bytes) {
+
+    if (bytes < 1024) return bytes + " B";
+
+    if (bytes < 1024 * 1024)
+        return (bytes / 1024).toFixed(1) + " KB";
+
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function updateDashboard() {
+
+    document.getElementById("totalFiles").textContent = files.length;
+
+    document.getElementById("imageCount").textContent =
+        files.filter(f => f.category === "Images").length;
+
+    document.getElementById("documentCount").textContent =
+        files.filter(f => f.category === "Documents").length;
+
+    document.getElementById("otherCount").textContent =
+        files.filter(f => f.category === "Others").length;
+
+    renderFiles(files);
+}
+
+function renderFiles(list) {
+
+    const table = document.getElementById("fileTable");
+
+    table.innerHTML = "";
+
+    if (list.length === 0) {
+        table.innerHTML =
+            '<tr><td colspan="4" style="text-align:center">No matching files.</td></tr>';
+        return;
+    }
+
+    list.forEach(file => {
+
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = "📄 " + file.name;
+
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = file.category;
+
+        const sizeCell = document.createElement("td");
+        sizeCell.textContent = file.size;
+
+        const statusCell = document.createElement("td");
+        const status = document.createElement("span");
+        status.className = "status";
+        status.textContent = "Ready";
+        statusCell.appendChild(status);
+
+        row.append(nameCell, categoryCell, sizeCell, statusCell);
+
+        table.appendChild(row);
+
+    });
+}
+
+function addFiles(selectedFiles) {
+
+    Array.from(selectedFiles).forEach(file => {
+
+        if (files.some(f =>
+            f.name === file.name &&
+            f.size === file.size &&
+            f.lastModified === file.lastModified
+        )) return;
+
+        files.push({
+            name: file.name,
+            category: getCategory(file.name),
+            size: formatSize(file.size),
+            lastModified: file.lastModified
+        });
+
+    });
+
+    updateDashboard();
+
+    document.getElementById("message").textContent =
+        selectedFiles.length + " file(s) processed for preview.";
+
+}
+
+document.getElementById("fileInput").addEventListener("change", function() {
+
+    addFiles(this.files);
+
+});
+
+function filterCategory(category) {
+
+    document.getElementById("tableTitle").textContent =
+        category + " Files";
+
+    renderFiles(files.filter(file => file.category === category));
+
+}
+
+function showAllFiles() {
+
+    document.getElementById("tableTitle").textContent = "Recent Files";
+
+    renderFiles(files);
+
+}
+
+document.getElementById("searchInput").addEventListener("input", function() {
+
+    const query = this.value.toLowerCase();
+
+    renderFiles(files.filter(file =>
+        file.name.toLowerCase().includes(query)
+    ));
+
+});
+
+function organizeFiles() {
+
+    if (files.length === 0) {
+        document.getElementById("message").textContent =
+            "Please select files first.";
+        return;
+    }
+
+    document.getElementById("message").textContent =
+        "Preview complete! Connect your Python backend to move files automatically.";
+
+}
+
+// DRAG AND DROP
+
+const dropZone = document.getElementById("dropZone");
+
+dropZone.addEventListener("dragover", function(event) {
+    event.preventDefault();
+    dropZone.classList.add("dragover");
+});
+
+dropZone.addEventListener("dragleave", function() {
+    dropZone.classList.remove("dragover");
+});
+
+dropZone.addEventListener("drop", function(event) {
+
+    event.preventDefault();
+
+    dropZone.classList.remove("dragover");
+
+    addFiles(event.dataTransfer.files);
+
+});
+
+</script>
+
+</body>
+</html>
+
